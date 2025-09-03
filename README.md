@@ -1,14 +1,14 @@
-# Sample code
 # Sample code for manuscript: "Comparison of sample memory effects for vaporizers used in CFA analysis of water isotopes of ice-cores using cavity ring-down spectroscopy"
 
-# Run Key Template:
-  # A Run Key is a CSV File that Describes which Segments of the Time Series Data to Analyze
-  # 4 Columns, with the Following Titles from Left to Right:
-  # run_ID,timestart,timestop,Description
-  # timestart and timestop coorespond to the start and end time of a segment that will be analyzed. The entry format is yyyymmddhhmmss
-  # There can be multiple columns, which each column cooresponding to a segment of that will be analyzed. This allows the user to analyze a dataset of nonconsecutive data
+## Run Key Template:
+### A Run Key is a CSV File that Describes which Segments of the Time Series Data to Analyze
+ #### 4 Columns, with the Following Titles from Left to Right:
+ #### run_ID,timestart,timestop,Description
+ #### timestart and timestop coorespond to the start and end time of a segment that will be analyzed. The entry format is yyyymmddhhmmss
+ #### There can be multiple columns, which each column cooresponding to a segment of that will be analyzed. This allows the user to analyze a dataset of nonconsecutive data
 
 # Allan Deviation Analysis
+```python
 import numpy as np
 import h5py
 import matplotlib.pyplot as plt
@@ -153,9 +153,10 @@ def trim(filename,data,run_key,time_overwrite=np.array([0]),data_overwrite=np.ar
     
     
     return(data)
-
+```
 
 # Calibration Script
+```python
 import numpy as np
 import h5py
 import matplotlib.pyplot as plt
@@ -238,37 +239,37 @@ def calibration(filename,dataname,dictionary,values,standards,trap_list,timelag 
     start = 0
     if valco_pos_exists == True:
         for i in range(timeind,len(valco_pos)-timelengthind):
-            if valco_pos[i] == 1 and valco_pos[i-timeind] == 1 and (valco_pos[i-timeind-1] !=1 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 1:
+            if valco_pos[i] == 1 and valco_pos[i-timeind] == 1 and (valco_pos[i-timeind-1] !=1 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 1
                 start = i
             if valco_pos[i] == 1 and i == start+timelengthind:
                 stop = i
                 data_1 = np.append(data_1,data[start:stop])
                 time_1 = np.append(time_1,time[start:stop])
-            if valco_pos[i] == 2 and valco_pos[i-timeind] == 2 and (valco_pos[i-timeind-1] !=2 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 2:
+            if valco_pos[i] == 2 and valco_pos[i-timeind] == 2 and (valco_pos[i-timeind-1] !=2 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 2
                 start = i
             if valco_pos[i] == 2 and i == start+timelengthind:
                 stop = i
                 data_2 = np.append(data_2,data[start:stop])
                 time_2 = np.append(time_2,time[start:stop])
-            if valco_pos[i] == 3 and valco_pos[i-timeind] == 3 and (valco_pos[i-timeind-1] !=3 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 3:
+            if valco_pos[i] == 3 and valco_pos[i-timeind] == 3 and (valco_pos[i-timeind-1] !=3 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 3
                 start = i
             if valco_pos[i] == 3 and i == start+timelengthind:
                 stop = i
                 data_3 = np.append(data_3,data[start:stop])
                 time_3 = np.append(time_3,time[start:stop])
-            if valco_pos[i] == 4 and valco_pos[i-timeind] == 4 and (valco_pos[i-timeind-1] !=4 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 4:
+            if valco_pos[i] == 4 and valco_pos[i-timeind] == 4 and (valco_pos[i-timeind-1] !=4 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 4
                 start = i
             if valco_pos[i] == 4 and i == start+timelengthind:
                 stop = i
                 data_4 = np.append(data_4,data[start:stop])
                 time_4 = np.append(time_4,time[start:stop])
-            if valco_pos[i] == 5 and valco_pos[i-timeind] == 5 and (valco_pos[i-timeind-1] !=5 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 5:
+            if valco_pos[i] == 5 and valco_pos[i-timeind] == 5 and (valco_pos[i-timeind-1] !=5 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 5
                 start = i
             if valco_pos[i] == 5 and i == start+timelengthind:
                 stop = i
                 data_5 = np.append(data_5,data[start:stop])
                 time_5 = np.append(time_5,time[start:stop])
-            if valco_pos[i] == 6 and valco_pos[i-timeind] == 6 and (valco_pos[i-timeind-1] !=6 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 6:
+            if valco_pos[i] == 6 and valco_pos[i-timeind] == 6 and (valco_pos[i-timeind-1] !=6 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 6
                 start = i
             if valco_pos[i] == 6 and i == start+timelengthind:
                 stop = i
@@ -422,37 +423,37 @@ def calibration_display(path,run_key_path,filename,dataname,dictionary,values,st
     start = 0
     if valco_pos_exists == True:
         for i in range(timeind,len(valco_pos)-timelengthind):
-            if valco_pos[i] == 1 and valco_pos[i-timeind] == 1 and (valco_pos[i-timeind-1] !=1 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 1:
+            if valco_pos[i] == 1 and valco_pos[i-timeind] == 1 and (valco_pos[i-timeind-1] !=1 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 1
                 start = i
             if valco_pos[i] == 1 and i == start+timelengthind:
                 stop = i
                 data_1 = np.append(data_1,data[start:stop])
                 time_1 = np.append(time_1,time[start:stop])
-            if valco_pos[i] == 2 and valco_pos[i-timeind] == 2 and (valco_pos[i-timeind-1] !=2 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 2:
+            if valco_pos[i] == 2 and valco_pos[i-timeind] == 2 and (valco_pos[i-timeind-1] !=2 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 2
                 start = i
             if valco_pos[i] == 2 and i == start+timelengthind:
                 stop = i
                 data_2 = np.append(data_2,data[start:stop])
                 time_2 = np.append(time_2,time[start:stop])
-            if valco_pos[i] == 3 and valco_pos[i-timeind] == 3 and (valco_pos[i-timeind-1] !=3 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 3:
+            if valco_pos[i] == 3 and valco_pos[i-timeind] == 3 and (valco_pos[i-timeind-1] !=3 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 3
                 start = i
             if valco_pos[i] == 3 and i == start+timelengthind:
                 stop = i
                 data_3 = np.append(data_3,data[start:stop])
                 time_3 = np.append(time_3,time[start:stop])
-            if valco_pos[i] == 4 and valco_pos[i-timeind] == 4 and (valco_pos[i-timeind-1] !=4 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 4:
+            if valco_pos[i] == 4 and valco_pos[i-timeind] == 4 and (valco_pos[i-timeind-1] !=4 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 4
                 start = i
             if valco_pos[i] == 4 and i == start+timelengthind:
                 stop = i
                 data_4 = np.append(data_4,data[start:stop])
                 time_4 = np.append(time_4,time[start:stop])
-            if valco_pos[i] == 5 and valco_pos[i-timeind] == 5 and (valco_pos[i-timeind-1] !=5 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 5:
+            if valco_pos[i] == 5 and valco_pos[i-timeind] == 5 and (valco_pos[i-timeind-1] !=5 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 5
                 start = i
             if valco_pos[i] == 5 and i == start+timelengthind:
                 stop = i
                 data_5 = np.append(data_5,data[start:stop])
                 time_5 = np.append(time_5,time[start:stop])
-            if valco_pos[i] == 6 and valco_pos[i-timeind] == 6 and (valco_pos[i-timeind-1] !=6 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 6:
+            if valco_pos[i] == 6 and valco_pos[i-timeind] == 6 and (valco_pos[i-timeind-1] !=6 or i-timeind-1 == 0) and valco_pos[i+timelengthind] == 
                 start = i
             if valco_pos[i] == 6 and i == start+timelengthind:
                 stop = i
@@ -815,5 +816,112 @@ def report(path,outputpath,run_key_path,filename,standards_list,trap_list,timela
     df['D Excess'] = D_excess
     df.to_csv(outputfilename)
     return(df)
+```
 
+# Transition Analysis Script
+## Input file must be a CSV containing calibrated data with columns titled as: Unix Timestamp, Description, Delta 18 O, Delta 17 O, Delta Deuterium, O 17 Excess, and D Excess. Output files from the calibration script will be in this format.
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+def smoothing_factor(filename,isotope):
+
+"Input file must be a CSV containing calibrated data with columns titled as: Unix Timestamp, Description, Delta 18 O, Delta 17 O, Delta Deuterium, O 17 Excess, and D Excess. Output files from the calibration script will be in this format."
+    if isotope == str('Delta 18 O'):
+        time = filename['Unix Timestamp']
+        data = filename['Delta 18 O']
+        values = {'SW2':-10.50,'SPS2':-46.23,'CW':-32.88}
+    if isotope == str('Delta Deuterium'):
+        time = filename['Unix Timestamp']
+        data = filename['Delta Deuterium']
+        values = {'SW2':-76.13,'SPS2':-361.51,'CW':-262.24}
+    if isotope == str('Delta 17 O'):
+        time = filename['Unix Timestamp']
+        data = filename['Delta 17 O']
+        values = {'SW2':-5.7107,'SPS2':-25.1210,'CW':-17.8807}
+    if isotope == str('O 17 Excess'):
+        time = filename['Unix Timestamp']
+        data = filename['O 17 Excess']
+        values = {'SW2':33,'SPS2':15,'CW':25}
+    description = np.array(filename['Description'])
+    indices = np.array([])
+    kernel_size = 60
+    for i in range(len(description)-1):
+        if description[i] != description[i+1] and (description[i] == str('SW2') or description[i] == str('SPS2') or description[i] == str('CW')) and (description[i+1] == str('SW2') or description[i+1] == str('SPS2') or description[i+1] == str('CW')) and time[i+12000]-time[i] < 86400:
+            indices = np.append(indices,i)
+    kernel = np.ones(kernel_size)/kernel_size
+    
+    smoothing_array = np.zeros((len(indices),10800))
+    time_array = np.zeros((len(indices),10800))
+    delay_arr = np.zeros(len(indices))
+    
+    if isotope == str('O 17 Excess'):
+        for i in range(len(indices)):
+            kernel_size = 2000
+            step_size = values[description[int(indices[i]+1)]]-values[description[int(indices[i])]]
+            value = values[description[int(indices[i]+1)]]
+            time_new = time[int(indices[i]):int(indices[i]+13500)]
+            time_new = time_new-time[int(indices[i])]
+            data_new = data[int(indices[i]):int(indices[i]+13500)]
+            kernel = np.ones(kernel_size)/kernel_size
+            data_new = np.convolve(data_new,kernel,mode = 'same')
+            data_new = data_new[kernel_size-1:-1*(kernel_size)]
+            time_new = time_new[kernel_size-1:-1*(kernel_size)]
+            d_dT = np.diff(data_new)/np.diff(time_new)
+            for j in range(kernel_size,len(data_new)-kernel_size):
+                if np.abs(d_dT[j]) == np.max(np.abs(d_dT)):
+                    break
+            delay_arr[i] = time[j+int(indices[i])+kernel_size] - time[indices[i]]
+            data_new = data_new[int(np.floor(j-300+kernel_size)):int(np.floor(j+kernel_size)+10500)]
+            time_new = time_new[int(np.floor(j-300+kernel_size)):int(np.floor(j+kernel_size)+10500)]
+            smoothing_array[i,:] = np.abs((data_new-value)/step_size)
+            time_array[i,:] = time_new
+    else:
+        for i in range(len(indices)):
+            step_size = values[description[int(indices[i]+1)]]-values[description[int(indices[i])]]
+            value = values[description[int(indices[i]+1)]]
+            time_new = time[int(indices[i]):int(indices[i]+11500)]
+            time_new = time_new-time[int(indices[i])]
+            data_new = data[int(indices[i]):int(indices[i]+11500)]
+            kernel = np.ones(kernel_size)/kernel_size
+            d_dT = np.diff(data_new)/np.diff(time_new)
+            d_dT = np.convolve(d_dT,kernel,mode = 'same')
+            d_dT = d_dT[kernel_size-1:-1*(kernel_size)]
+            for j in range(kernel_size,len(data_new)-kernel_size):
+                if np.abs(d_dT[j]) == np.max(np.abs(d_dT)):
+                    break
+            delay_arr[i] = time[j+int(indices[i])+kernel_size] - time[indices[i]]
+            data_new = data_new[int(np.floor(j-300+kernel_size)):int(np.floor(j+kernel_size)+10500)]
+            if isotope == str('Delta 17 O'):
+                data_new = np.round(data_new,4)
+            else:
+                data_new = np.round(data_new,2)
+            time_new = time_new[int(np.floor(j-300+kernel_size)):int(np.floor(j+kernel_size)+10500)]
+            smoothing_array[i,:] = np.abs((data_new-value)/step_size)
+            time_array[i,:] = time_new
+    time_mean_array = np.zeros(10800)
+    smoothing_mean_array = np.zeros(10800)
+    smoothing_min_array = np.zeros(10800)
+    smoothing_max_array = np.zeros(10800)
+    mean_delay = np.mean(delay_arr)
+    
+
+
+    for i in range(10800):
+        time_mean_array[i] = np.mean(time_array[:,i])
+        smoothing_mean_array[i] = np.mean(smoothing_array[:,i])
+        smoothing_min_array[i] = np.min(smoothing_array[:,i])
+        smoothing_max_array[i] = np.max(smoothing_array[:,i])
+    time = time_mean_array - mean_delay
+    for i in range(len(time)):
+        if time[i] >= 0:
+            break
+    time_index = i
+    smoothing = {'mean':smoothing_mean_array,'min':smoothing_min_array,'max':smoothing_max_array}
+   
+    
+    
+    return(time,smoothing,mean_delay)
+```
     
